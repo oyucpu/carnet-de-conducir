@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Curso Online de Formación Vial</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      margin: 0 0 10px 0;
+      font-size: 2em;
+    }
+    nav {
+      background: #0f172a;
+      color: white;
+      padding: 15px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 8px 15px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    .container {
+      padding: 30px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    h2 {
+      color: #1e293b;
+      border-bottom: 3px solid #2563eb;
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    h3 {
+      color: #334155;
+      margin-top: 20px;
+    }
+    .question {
+      background: #f8fafc;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+      border-left: 4px solid #2563eb;
+    }
+    .options {
+      margin: 10px 0 10px 20px;
+    }
+    .options label {
+      display: block;
+      padding: 10px;
+      margin: 5px 0;
+      background: white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .options label:hover {
+      background: #e0f2fe;
+    }
+    .options input[type="radio"] {
+      margin-right: 10px;
+    }
+    .signal {
+      width: 100px;
+      margin: 15px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 5px;
+      background: white;
+    }
+    .content-list {
+      margin-left: 20px;
+    }
+    .content-list li {
+      margin: 8px 0;
+    }
+    .highlight {
+      background: #fef3c7;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #f59e0b;
+      margin: 15px 0;
+    }
+    .info-box {
+      background: #dbeafe;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #2563eb;
+      margin: 15px 0;
+    }
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #64748b;
+      background: white;
+      margin-top: 40px;
+      box-shadow: 0 -2px 4px rgba(0,0,0,0.05);
+    }
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: background 0.3s;
+      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+    }
+    button:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 6px rgba(37, 99, 235, 0.3);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    .exam-result {
+      display: none;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .exam-result.pass {
+      background: #d1fae5;
+      color: #065f46;
+      border: 2px solid #10b981;
+    }
+    .exam-result.fail {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 2px solid #ef4444;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+    table th, table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    table th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    table tr:hover {
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📘 Curso Online de Formación Vial</h1>
+  <p>Plataforma de estudio teórico tipo autoescuela</p>
+</header>
+
+<nav>
+  <a href="#mod1">Definiciones</a>
+  <a href="#mod2">Señales</a>
+  <a href="#mod3">Normas</a>
+  <a href="#mod4">Velocidad</a>
+  <a href="#mod5">Alcohol</a>
+  <a href="#mod6">Seguridad</a>
+  <a href="#mod7">Estacionamiento</a>
+  <a href="#mod8">Primeros Auxilios</a>
+  <a href="#mod9">Mecánica</a>
+  <a href="#mod10">Simulador</a>
+</nav>
+
+<div class="container">
+
+  <!-- MÓDULO 1: DEFINICIONES -->
+  <div class="card" id="mod1">
+    <h2>📖 Módulo 1: Definiciones Básicas</h2>
+    
+    <h3>Conceptos Fundamentales</h3>
+    <div class="info-box">
+      <p><strong>Vía pública:</strong> Todas las calles, carreteras y demás terrenos aptos para la circulación por donde pueden transitar vehículos y peatones.</p>
+    </div>
+
+    <div class="info-box">
+      <p><strong>Conductor:</strong> Persona que maneja el mecanismo de dirección o va al mando de un vehículo.</p>
+    </div>
+
+    <div class="info-box">
+      <p><strong>Peatón:</strong> Persona que transita a pie por las vías públicas. También se consideran peatones quienes empujan o arrastran un coche de niño o de persona con movilidad reducida.</p>
+    </div>
+
+    <h3>Partes de la Vía</h3>
+    <ul class="content-list">
+      <li><strong>Calzada:</strong> Parte de la vía destinada a la circulación de vehículos.</li>
+      <li><strong>Arcén:</strong> Franja longitudinal de la carretera contigua a la calzada, no destinada a la circulación normal de vehículos.</li>
+      <li><strong>Carril:</strong> Banda longitudinal en que puede estar dividida la calzada, delimitada por marcas viales.</li>
+      <li><strong>Acera:</strong> Zona de la vía elevada o delimitada de otra forma, reservada para la circulación de peatones.</li>
+    </ul>
+
+    <div class="question">
+      <p><strong>Pregunta 1:</strong> ¿Qué se entiende por "conductor"?</p>
+      <div class="options">
+        <label><input type="radio" name="q1_1" value="a"> A) Solo quien tiene permiso de conducir</label>
+        <label><input type="radio" name="q1_1" value="b"> B) Persona que maneja el mecanismo de dirección de un vehículo</label>
+        <label><input type="radio" name="q1_1" value="c"> C) Solo quien conduce vehículos a motor</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 2:</strong> ¿Se considera peatón a una persona en silla de ruedas?</p>
+      <div class="options">
+        <label><input type="radio" name="q1_2" value="a"> A) No, porque utiliza ruedas</label>
+        <label><input type="radio" name="q1_2" value="b"> B) Sí, se considera peatón</label>
+        <label><input type="radio" name="q1_2" value="c"> C) Solo si va por la calzada</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 3:</strong> ¿Qué es el arcén?</p>
+      <div class="options">
+        <label><input type="radio" name="q1_3" value="a"> A) Una franja junto a la calzada no destinada a la circulación normal</label>
+        <label><input type="radio" name="q1_3" value="b"> B) El carril derecho de la carretera</label>
+        <label><input type="radio" name="q1_3" value="c"> C) La acera elevada para peatones</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 4:</strong> ¿Dónde deben circular los peatones en ausencia de acera o zona peatonal?</p>
+      <div class="options">
+        <label><input type="radio" name="q1_4" value="a"> A) Por el centro de la calzada</label>
+        <label><input type="radio" name="q1_4" value="b"> B) Por el arcén, si existe, o por la calzada lo más cerca posible del borde</label>
+        <label><input type="radio" name="q1_4" value="c"> C) No pueden circular si no hay acera</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 5:</strong> ¿Qué es un paso de peatones?</p>
+      <div class="options">
+        <label><input type="radio" name="q1_5" value="a"> A) Cualquier lugar donde cruzan peatones</label>
+        <label><input type="radio" name="q1_5" value="b"> B) Zona de la calzada señalizada para el cruce de peatones</label>
+        <label><input type="radio" name="q1_5" value="c"> C) Solo los semáforos peatonales</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 6:</strong> ¿Qué vehículos pueden circular por el arcén?</p>
+      <div class="options">
+        <label><input type="radio" name="q1_6" value="a"> A) Todos los vehículos en caso de emergencia</label>
+        <label><input type="radio" name="q1_6" value="b"> B) Vehículos de tracción animal, bicicletas y ciclomotores si no existe vía reservada para ellos</label>
+        <label><input type="radio" name="q1_6" value="c"> C) Solo los vehículos de emergencia</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÓDULO 2: SEÑALES -->
+  <div class="card" id="mod2">
+    <h2>🚦 Módulo 2: Señales de Tráfico</h2>
+
+    <h3>Tipos de Señales</h3>
+    <ul class="content-list">
+      <li><strong>Señales de peligro:</strong> Triangulares con borde rojo, advierten de un peligro en la vía.</li>
+      <li><strong>Señales de prohibición:</strong> Circulares con borde rojo, prohíben determinadas maniobras.</li>
+      <li><strong>Señales de obligación:</strong> Circulares azules, obligan a realizar determinada acción.</li>
+      <li><strong>Señales de información:</strong> Rectangulares o cuadradas, proporcionan información útil.</li>
+    </ul>
+
+    <div class="highlight">
+      <strong>⚠️ Orden de Prioridad:</strong><br>
+      1. Agentes de tráfico<br>
+      2. Señalización circunstancial (conos, luces, obras)<br>
+      3. Semáforos<br>
+      4. Señales verticales<br>
+      5. Marcas viales
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 1:</strong> ¿Qué indica esta señal?</p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Spain_traffic_signal_R-1.svg/120px-Spain_traffic_signal_R-1.svg.png" class="signal" alt="Señal Stop">
+      <div class="options">
+        <label><input type="radio" name="q2_1" value="a"> A) Prohibido adelantar</label>
+        <label><input type="radio" name="q2_1" value="b"> B) Ceda el paso</label>
+        <label><input type="radio" name="q2_1" value="c"> C) Stop - Detención obligatoria</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 2:</strong> ¿Qué tipo de señal es esta?</p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Spain_traffic_signal_P-17.svg/120px-Spain_traffic_signal_P-17.svg.png" class="signal" alt="Señal de peligro">
+      <div class="options">
+        <label><input type="radio" name="q2_2" value="a"> A) Prohibición</label>
+        <label><input type="radio" name="q2_2" value="b"> B) Peligro</label>
+        <label><input type="radio" name="q2_2" value="c"> C) Obligación</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 3:</strong> ¿Quién tiene prioridad: un semáforo en verde o un agente que indica stop?</p>
+      <div class="options">
+        <label><input type="radio" name="q2_3" value="a"> A) El semáforo</label>
+        <label><input type="radio" name="q2_3" value="b"> B) El agente de tráfico</label>
+        <label><input type="radio" name="q2_3" value="c"> C) Ambos tienen la misma prioridad</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 4:</strong> ¿Qué forma tienen las señales de prohibición?</p>
+      <div class="options">
+        <label><input type="radio" name="q2_4" value="a"> A) Triangulares</label>
+        <label><input type="radio" name="q2_4" value="b"> B) Circulares con borde rojo</label>
+        <label><input type="radio" name="q2_4" value="c"> C) Cuadradas azules</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 5:</strong> Si hay contradicción entre una marca vial y una señal vertical, ¿cuál prevalece?</p>
+      <div class="options">
+        <label><input type="radio" name="q2_5" value="a"> A) La marca vial</label>
+        <label><input type="radio" name="q2_5" value="b"> B) La señal vertical</label>
+        <label><input type="radio" name="q2_5" value="c"> C) Ninguna, hay que detenerse</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 6:</strong> ¿Qué significa una señal circular azul?</p>
+      <div class="options">
+        <label><input type="radio" name="q2_6" value="a"> A) Peligro</label>
+        <label><input type="radio" name="q2_6" value="b"> B) Obligación</label>
+        <label><input type="radio" name="q2_6" value="c"> C) Información</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 7:</strong> ¿Qué indica una línea continua en el centro de la calzada?</p>
+      <div class="options">
+        <label><input type="radio" name="q2_7" value="a"> A) Se puede adelantar con precaución</label>
+        <label><input type="radio" name="q2_7" value="b"> B) Prohibido adelantar y cruzar la línea</label>
+        <label><input type="radio" name="q2_7" value="c"> C) Zona de estacionamiento</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÓDULO 3: NORMAS DE CIRCULACIÓN -->
+  <div class="card" id="mod3">
+    <h2>🚗 Módulo 3: Normas de Circulación</h2>
+
+    <h3>Normas Generales</h3>
+    <div class="info-box">
+      <p><strong>Sentido de la circulación:</strong> En España se circula por la derecha, dejando libre la izquierda para adelantar.</p>
+    </div>
+
+    <h3>Prioridad de Paso</h3>
+    <ul class="content-list">
+      <li>En intersecciones sin señalizar: prioridad a vehículos que vienen por la derecha</li>
+      <li>En glorietas: prioridad a vehículos que están dentro de la rotonda</li>
+      <li>Vehículos de emergencia con señales: prioridad absoluta</li>
+      <li>En pasos de peatones: siempre prioridad al peatón</li>
+    </ul>
+
+    <h3>Adelantamientos</h3>
+    <div class="highlight">
+      <strong>Está prohibido adelantar:</strong>
+      <ul>
+        <li>En curvas y cambios de rasante de visibilidad reducida</li>
+        <li>En pasos de peatones</li>
+        <li>En intersecciones y sus proximidades</li>
+        <li>Cuando la señalización lo prohíba</li>
+        <li>Cuando el vehículo precedente esté adelantando</li>
+      </ul>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 1:</strong> En una intersección sin señalizar, ¿quién tiene prioridad?</p>
+      <div class="options">
+        <label><input type="radio" name="q3_1" value="a"> A) Los vehículos que vienen por la izquierda</label>
+        <label><input type="radio" name="q3_1" value="b"> B) Los vehículos que vienen por la derecha</label>
+        <label><input type="radio" name="q3_1" value="c"> C) El vehículo más grande</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 2:</strong> ¿Se puede adelantar en un paso de peatones?</p>
+      <div class="options">
+        <label><input type="radio" name="q3_2" value="a"> A) Sí, si no hay peatones cruzando</label>
+        <label><input type="radio" name="q3_2" value="b"> B) No, está prohibido adelantar en pasos de peatones</label>
+        <label><input type="radio" name="q3_2" value="c"> C) Sí, a velocidad reducida</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 3:</strong> En una glorieta, ¿quién tiene prioridad?</p>
+      <div class="options">
+        <label><input type="radio" name="q3_3" value="a"> A) Los vehículos que entran</label>
+        <label><input type="radio" name="q3_3" value="b"> B) Los vehículos que están dentro de la rotonda</label>
+        <label><input type="radio" name="q3_3" value="c"> C) El vehículo más grande</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 4:</strong> ¿Está permitido adelantar cuando el vehículo precedente ya está adelantando?</p>
+      <div class="options">
+        <label><input type="radio" name="q3_4" value="a"> A) Sí, si hay espacio suficiente</label>
+        <label><input type="radio" name="q3_4" value="b"> B) No, está prohibido</label>
+        <label><input type="radio" name="q3_4" value="c"> C) Solo en autopistas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 5:</strong> ¿Por dónde se debe adelantar normalmente?</p>
+      <div class="options">
+        <label><input type="radio" name="q3_5" value="a"> A) Por la derecha</label>
+        <label><input type="radio" name="q3_5" value="b"> B) Por la izquierda</label>
+        <label><input type="radio" name="q3_5" value="c"> C) Por cualquier lado</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 6:</strong> ¿Tienen prioridad los vehículos de emergencia con señales luminosas y acústicas?</p>
+      <div class="options">
+        <label><input type="radio" name="q3_6" value="a"> A) No, deben respetar las señales</label>
+        <label><input type="radio" name="q3_6" value="b"> B) Sí, tienen prioridad absoluta</label>
+        <label><input type="radio" name="q3_6" value="c"> C) Solo en autopistas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 7:</strong> En un estrechamiento de la calzada, ¿quién tiene prioridad?</p>
+      <div class="options">
+        <label><input type="radio" name="q3_7" value="a"> A) El vehículo que circula cuesta arriba</label>
+        <label><input type="radio" name="q3_7" value="b"> B) El vehículo que circula cuesta abajo</label>
+        <label><input type="radio" name="q3_7" value="c"> C) El vehículo más grande</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÓDULO 4: VELOCIDAD -->
+  <div class="card" id="mod4">
+    <h2>⚡ Módulo 4: Límites de Velocidad</h2>
+
+    <h3>Límites Generales en España</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo de vía</th>
+          <th>Turismos y motos</th>
+          <th>Otros vehículos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Autopistas y autovías</td>
+          <td>120 km/h</td>
+          <td>90-100 km/h</td>
+        </tr>
+        <tr>
+          <td>Carreteras convencionales</td>
+          <td>90 km/h</td>
+          <td>80 km/h</td>
+        </tr>
+        <tr>
+          <td>Vías urbanas (1 carril)</td>
+          <td>20 km/h</td>
+          <td>20 km/h</td>
+        </tr>
+        <tr>
+          <td>Vías urbanas (1 carril por sentido)</td>
+          <td>30 km/h</td>
+          <td>30 km/h</td>
+        </tr>
+        <tr>
+          <td>Vías urbanas (2+ carriles por sentido)</td>
+          <td>50 km/h</td>
+          <td>50 km/h</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="highlight">
+      <strong>⚠️ Importante:</strong> La velocidad debe adaptarse siempre a las condiciones meteorológicas, del tráfico y del conductor.
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 1:</strong> ¿Cuál es el límite de velocidad en autopista para turismos?</p>
+      <div class="options">
+        <label><input type="radio" name="q4_1" value="a"> A) 100 km/h</label>
+        <label><input type="radio" name="q4_1" value="b"> B) 120 km/h</label>
+        <label><input type="radio" name="q4_1" value="c"> C) 130 km/h</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 2:</strong> En una vía urbana de un solo carril por sentido, ¿cuál es el límite?</p>
+      <div class="options">
+        <label><input type="radio" name="q4_2" value="a"> A) 20 km/h</label>
+        <label><input type="radio" name="q4_2" value="b"> B) 30 km/h</label>
+        <label><input type="radio" name="q4_2" value="c"> C) 50 km/h</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 3:</strong> ¿Cuál es el límite de velocidad en carreteras convencionales para turismos?</p>
+      <div class="options">
+        <label><input type="radio" name="q4_3" value="a"> A) 80 km/h</label>
+        <label><input type="radio" name="q4_3" value="b"> B) 90 km/h</label>
+        <label><input type="radio" name="q4_3" value="c"> C) 100 km/h</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 4:</strong> En una vía urbana con un solo carril (plataforma única), ¿a qué velocidad máxima se puede circular?</p>
+      <div class="options">
+        <label><input type="radio" name="q4_4" value="a"> A) 20 km/h</label>
+        <label><input type="radio" name="q4_4" value="b"> B) 30 km/h</label>
+        <label><input type="radio" name="q4_4" value="c"> C) 50 km/h</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 5:</strong> ¿Se debe reducir la velocidad en condiciones meteorológicas adversas?</p>
+      <div class="options">
+        <label><input type="radio" name="q4_5" value="a"> A) No, se mantiene el límite establecido</label>
+        <label><input type="radio" name="q4_5" value="b"> B) Sí, debe adaptarse a las condiciones de visibilidad y adherencia</label>
+        <label><input type="radio" name="q4_5" value="c"> C) Solo si lo indica una señal</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 6:</strong> ¿Cuál es el límite de velocidad para ciclomotores en vías urbanas?</p>
+      <div class="options">
+        <label><input type="radio" name="q4_6" value="a"> A) 45 km/h como máximo según su limitación</label>
+        <label><input type="radio" name="q4_6" value="b"> B) 50 km/h igual que los coches</label>
+        <label><input type="radio" name="q4_6" value="c"> C) 30 km/h siempre</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÓDULO 5: ALCOHOL Y DROGAS -->
+  <div class="card" id="mod5">
+    <h2>🚫 Módulo 5: Alcohol y Drogas</h2>
+
+    <h3>Tasas de Alcoholemia Permitidas</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo de conductor</th>
+          <th>Sangre (g/l)</th>
+          <th>Aire espirado (mg/l)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Conductores en general</td>
+          <td>0,5 g/l</td>
+          <td>0,25 mg/l</td>
+        </tr>
+        <tr>
+          <td>Profesionales y noveles</td>
+          <td>0,3 g/l</td>
+          <td>0,15 mg/l</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="highlight">
+      <strong>⚠️ Conductores noveles:</strong> Se considera conductor novel durante los dos primeros años desde la obtención del permiso.
+    </div>
+
+    <h3>Efectos del Alcohol</h3>
+    <ul class="content-list">
+      <li>Reducción del campo visual</li>
+      <li>Mayor tiempo de reacción</li>
+      <li>Pérdida de coordinación</li>
+      <li>Falsa sensación de seguridad</li>
+      <li>Somnolencia y fatiga</li>
+    </ul>
+
+    <div class="info-box">
+      <p><strong>Drogas:</strong> Cualquier tasa de droga en el organismo está prohibida. La conducción bajo los efectos de estupefacientes está totalmente prohibida.</p>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 1:</strong> ¿Cuál es la tasa máxima de alcohol en aire espirado para conductores en general?</p>
+      <div class="options">
+        <label><input type="radio" name="q5_1" value="a"> A) 0,15 mg/l</label>
+        <label><input type="radio" name="q5_1" value="b"> B) 0,25 mg/l</label>
+        <label><input type="radio" name="q5_1" value="c"> C) 0,5 mg/l</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 2:</strong> ¿Durante cuánto tiempo se considera conductor novel?</p>
+      <div class="options">
+        <label><input type="radio" name="q5_2" value="a"> A) 1 año</label>
+        <label><input type="radio" name="q5_2" value="b"> B) 2 años</label>
+        <label><input type="radio" name="q5_2" value="c"> C) 3 años</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 3:</strong> ¿Cuál es la tasa máxima de alcohol en sangre para conductores profesionales?</p>
+      <div class="options">
+        <label><input type="radio" name="q5_3" value="a"> A) 0,3 g/l</label>
+        <label><input type="radio" name="q5_3" value="b"> B) 0,5 g/l</label>
+        <label><input type="radio" name="q5_3" value="c"> C) 0 g/l</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 4:</strong> ¿Está permitido conducir con cualquier cantidad de drogas en el organismo?</p>
+      <div class="options">
+        <label><input type="radio" name="q5_4" value="a"> A) Sí, en pequeñas cantidades</label>
+        <label><input type="radio" name="q5_4" value="b"> B) No, está totalmente prohibido</label>
+        <label><input type="radio" name="q5_4" value="c"> C) Depende del tipo de droga</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 5:</strong> ¿El alcohol afecta al tiempo de reacción del conductor?</p>
+      <div class="options">
+        <label><input type="radio" name="q5_5" value="a"> A) No, solo afecta a la vista</label>
+        <label><input type="radio" name="q5_5" value="b"> B) Sí, aumenta el tiempo de reacción</label>
+        <label><input type="radio" name="q5_5" value="c"> C) Solo en grandes cantidades</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 6:</strong> ¿Puede un conductor negarse a realizar la prueba de alcoholemia?</p>
+      <div class="options">
+        <label><input type="radio" name="q5_6" value="a"> A) Sí, es voluntaria</label>
+        <label><input type="radio" name="q5_6" value="b"> B) No, es obligatoria y la negativa es sancionable</label>
+        <label><input type="radio" name="q5_6" value="c"> C) Solo si no ha bebido</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÓDULO 6: SEGURIDAD -->
+  <div class="card" id="mod6">
+    <h2>🛡️ Módulo 6: Seguridad Vial</h2>
+
+    <h3>Elementos de Seguridad Obligatorios</h3>
+    <ul class="content-list">
+      <li><strong>Cinturón de seguridad:</strong> Obligatorio para todos los ocupantes del vehículo</li>
+      <li><strong>Casco:</strong> Obligatorio para conductores y pasajeros de motocicletas y ciclomotores</li>
+      <li><strong>Sistemas de retención infantil:</strong> Obligatorios para menores según altura y peso</li>
+      <li><strong>Chaleco reflectante:</strong> Obligatorio al salir del vehículo en vías interurbanas</li>
+      <li><strong>Triángulos de preseñalización:</strong> Dos triángulos homologados</li>
+    </ul>
+
+    <h3>Distancias de Seguridad</h3>
+    <div class="info-box">
+      <p>Se debe mantener una distancia de seguridad suficiente con el vehículo que precede para poder detenerse en caso de frenazo brusco, evitando el alcance.</p>
+      <p><strong>Regla práctica:</strong> En condiciones normales, al menos 2 segundos de separación con el vehículo de delante.</p>
+    </div>
+
+    <h3>Mantenimiento del Vehículo</h3>
+    <ul class="content-list">
+      <li>Neumáticos en buen estado (mínimo 1,6 mm de dibujo)</li>
+      <li>Luces y sistema eléctrico funcionales</li>
+      <li>Frenos en perfecto estado</li>
+      <li>Dirección sin holguras</li>
+      <li>ITV al día según corresponda</li>
+    </ul>
+
+    <div class="question">
+      <p><strong>Pregunta 1:</strong> ¿Es obligatorio el uso del cinturón de seguridad?</p>
+      <div class="options">
+        <label><input type="radio" name="q6_1" value="a"> A) Sí, para todos los ocupantes</label>
+        <label><input type="radio" name="q6_1" value="b"> B) Solo en vías interurbanas</label>
+        <label><input type="radio" name="q6_1" value="c"> C) Solo para el conductor</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 2:</strong> ¿Cuál es la profundidad mínima del dibujo de los neumáticos?</p>
+      <div class="options">
+        <label><input type="radio" name="q6_2" value="a"> A) 1,0 mm</label>
+        <label><input type="radio" name="q6_2" value="b"> B) 1,6 mm</label>
+        <label><input type="radio" name="q6_2" value="c"> C) 2,0 mm</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 3:</strong> ¿Es obligatorio llevar chaleco reflectante en el vehículo?</p>
+      <div class="options">
+        <label><input type="radio" name="q6_3" value="a"> A) Sí, y usarlo al salir del vehículo en vías interurbanas</label>
+        <label><input type="radio" name="q6_3" value="b"> B) No, es opcional</label>
+        <label><input type="radio" name="q6_3" value="c"> C) Solo para conductores profesionales</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 4:</strong> ¿Cuántos triángulos de preseñalización debe llevar un turismo?</p>
+      <div class="options">
+        <label><input type="radio" name="q6_4" value="a"> A) Uno</label>
+        <label><input type="radio" name="q6_4" value="b"> B) Dos</label>
+        <label><input type="radio" name="q6_4" value="c"> C) Ninguno si tiene luces de emergencia</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 5:</strong> ¿Cuál es la distancia de seguridad recomendada con el vehículo precedente?</p>
+      <div class="options">
+        <label><input type="radio" name="q6_5" value="a"> A) Al menos 1 segundo de separación</label>
+        <label><input type="radio" name="q6_5" value="b"> B) Al menos 2 segundos de separación</label>
+        <label><input type="radio" name="q6_5" value="c"> C) Al menos 5 metros</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 6:</strong> ¿Hasta qué edad deben usar los niños sistemas de retención infantil?</p>
+      <div class="options">
+        <label><input type="radio" name="q6_6" value="a"> A) Hasta los 10 años</label>
+        <label><input type="radio" name="q6_6" value="b"> B) Hasta medir 135 cm de altura</label>
+        <label><input type="radio" name="q6_6" value="c"> C) Hasta los 12 años o 150 cm</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 7:</strong> ¿Es obligatorio llevar rueda de repuesto?</p>
+      <div class="options">
+        <label><input type="radio" name="q6_7" value="a"> A) Sí, siempre</label>
+        <label><input type="radio" name="q6_7" value="b"> B) No es obligatorio, pero sí recomendable o llevar kit antipinchazos</label>
+        <label><input type="radio" name="q6_7" value="c"> C) Solo en viajes largos</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 8:</strong> ¿A qué distancia deben colocarse los triángulos de señalización en caso de avería?</p>
+      <div class="options">
+        <label><input type="radio" name="q6_8" value="a"> A) Al menos 25 metros</label>
+        <label><input type="radio" name="q6_8" value="b"> B) Al menos 50 metros</label>
+        <label><input type="radio" name="q6_8" value="c"> C) Al menos 100 metros</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÓDULO 7: ESTACIONAMIENTO Y PARADA -->
+  <div class="card" id="mod7">
+    <h2>🅿️ Módulo 7: Estacionamiento y Parada</h2>
+
+    <h3>Diferencia entre Parada y Estacionamiento</h3>
+    <div class="info-box">
+      <p><strong>Parada:</strong> Inmovilización de un vehículo por menos de 2 minutos sin que el conductor abandone el vehículo.</p>
+      <p><strong>Estacionamiento:</strong> Inmovilización de un vehículo que excede de 2 minutos o cuando el conductor lo abandona.</p>
+    </div>
+
+    <h3>Prohibiciones de Estacionamiento</h3>
+    <div class="highlight">
+      <strong>Está prohibido estacionar:</strong>
+      <ul style="margin: 10px 0;">
+        <li>En curvas y cambios de rasante de visibilidad reducida</li>
+        <li>En pasos de peatones y en sus proximidades</li>
+        <li>En lugares reservados para personas con movilidad reducida</li>
+        <li>Delante de vados señalizados</li>
+        <li>En doble fila</li>
+        <li>En zonas señalizadas para carga y descarga en horario establecido</li>
+        <li>En los carriles o partes de la vía reservados exclusivamente para la circulación o servicio de determinados usuarios</li>
+        <li>En túneles y pasos inferiores</li>
+      </ul>
+    </div>
+
+    <h3>Prohibiciones de Parada y Estacionamiento</h3>
+    <ul class="content-list">
+      <li>En autopistas y autovías (salvo zonas habilitadas)</li>
+      <li>En intersecciones y sus proximidades</li>
+      <li>En lugares donde se impida la visibilidad de señales</li>
+      <li>En carriles bus o vías reservadas</li>
+    </ul>
+
+    <h3>Normas de Estacionamiento</h3>
+    <div class="info-box">
+      <p>Los vehículos deben estacionarse en el sentido de la circulación y lo más cerca posible del borde derecho de la calzada. En vías de sentido único se puede estacionar en ambos lados.</p>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 1:</strong> ¿Cuándo se considera que un vehículo está estacionado?</p>
+      <div class="options">
+        <label><input type="radio" name="q7_1" value="a"> A) Cuando para más de 1 minuto</label>
+        <label><input type="radio" name="q7_1" value="b"> B) Cuando para más de 2 minutos o el conductor abandona el vehículo</label>
+        <label><input type="radio" name="q7_1" value="c"> C) Solo cuando apaga el motor</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 2:</strong> ¿Se puede estacionar en doble fila?</p>
+      <div class="options">
+        <label><input type="radio" name="q7_2" value="a"> A) Sí, si es por poco tiempo</label>
+        <label><input type="radio" name="q7_2" value="b"> B) No, está prohibido estacionar en doble fila</label>
+        <label><input type="radio" name="q7_2" value="c"> C) Sí, con las luces de emergencia</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 3:</strong> ¿Está permitido estacionar delante de un vado señalizado?</p>
+      <div class="options">
+        <label><input type="radio" name="q7_3" value="a"> A) Sí, si no molesta</label>
+        <label><input type="radio" name="q7_3" value="b"> B) No, está prohibido</label>
+        <label><input type="radio" name="q7_3" value="c"> C) Solo de noche</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 4:</strong> En una vía de sentido único, ¿dónde se puede estacionar?</p>
+      <div class="options">
+        <label><input type="radio" name="q7_4" value="a"> A) Solo en el lado derecho</label>
+        <label><input type="radio" name="q7_4" value="b"> B) En ambos lados de la calzada</label>
+        <label><input type="radio" name="q7_4" value="c"> C) En el centro de la vía</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 5:</strong> ¿Se puede parar en una autopista?</p>
+      <div class="options">
+        <label><input type="radio" name="q7_5" value="a"> A) Sí, en cualquier momento</label>
+        <label><input type="radio" name="q7_5" value="b"> B) No, salvo emergencia o en zonas habilitadas</label>
+        <label><input type="radio" name="q7_5" value="c"> C) Sí, en el arcén durante el día</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÓDULO 8: PRIMEROS AUXILIOS -->
+  <div class="card" id="mod8">
+    <h2>🚑 Módulo 8: Primeros Auxilios y Actuación en Accidentes</h2>
+
+    <h3>Protocolo PAS</h3>
+    <div class="highlight">
+      <strong>Actuación en caso de accidente - Protocolo PAS:</strong>
+      <ol style="margin: 10px 0;">
+        <li><strong>P - Proteger:</strong> Asegurar el lugar del accidente</li>
+        <li><strong>A - Avisar:</strong> Llamar al 112 (número de emergencias)</li>
+        <li><strong>S - Socorrer:</strong> Atender a los heridos sin ponerlos en peligro</li>
+      </ol>
+    </div>
+
+    <h3>Normas Básicas de Actuación</h3>
+    <ul class="content-list">
+      <li>No mover a los heridos salvo peligro inminente (incendio, explosión)</li>
+      <li>Aflojar ropas que dificulten la respiración</li>
+      <li>No dar de beber a personas inconscientes</li>
+      <li>Mantener al herido caliente con mantas</li>
+      <li>No retirar el casco a un motorista accidentado salvo necesidad vital</li>
+    </ul>
+
+    <h3>Actuación ante Hemorragias</h3>
+    <div class="info-box">
+      <p><strong>Hemorragia externa:</strong> Comprimir la herida con un paño limpio. Elevar el miembro si es posible.</p>
+      <p><strong>Hemorragia interna:</strong> Tumbar al herido boca arriba con las piernas elevadas. Avisar urgentemente al 112.</p>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 1:</strong> ¿Qué significa el protocolo PAS?</p>
+      <div class="options">
+        <label><input type="radio" name="q8_1" value="a"> A) Parar, Avisar, Salir</label>
+        <label><input type="radio" name="q8_1" value="b"> B) Proteger, Avisar, Socorrer</label>
+        <label><input type="radio" name="q8_1" value="c"> C) Prevenir, Asegurar, Salvar</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 2:</strong> ¿Cuál es el número de emergencias en España?</p>
+      <div class="options">
+        <label><input type="radio" name="q8_2" value="a"> A) 091</label>
+        <label><input type="radio" name="q8_2" value="b"> B) 112</label>
+        <label><input type="radio" name="q8_2" value="c"> C) 061</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 3:</strong> ¿Se debe mover a un herido grave?</p>
+      <div class="options">
+        <label><input type="radio" name="q8_3" value="a"> A) No, salvo peligro inminente</label>
+        <label><input type="radio" name="q8_3" value="b"> B) Sí, siempre hay que moverlo a un lugar seguro</label>
+        <label><input type="radio" name="q8_3" value="c"> C) Solo si está consciente</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 4:</strong> Ante una hemorragia externa, ¿qué debemos hacer?</p>
+      <div class="options">
+        <label><input type="radio" name="q8_4" value="a"> A) Lavar la herida con agua</label>
+        <label><input type="radio" name="q8_4" value="b"> B) Comprimir la herida con un paño limpio</label>
+        <label><input type="radio" name="q8_4" value="c"> C) Aplicar hielo directamente</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 5:</strong> ¿Se debe retirar el casco a un motorista accidentado?</p>
+      <div class="options">
+        <label><input type="radio" name="q8_5" value="a"> A) Sí, siempre inmediatamente</label>
+        <label><input type="radio" name="q8_5" value="b"> B) No, salvo que sea imprescindible para RCP o por peligro vital</label>
+        <label><input type="radio" name="q8_5" value="c"> C) Solo si lo pide el motorista</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 6:</strong> ¿Qué hacer si una persona está en shock?</p>
+      <div class="options">
+        <label><input type="radio" name="q8_6" value="a"> A) Darle agua y café</label>
+        <label><input type="radio" name="q8_6" value="b"> B) Tumbarla con las piernas elevadas y mantenerla caliente</label>
+        <label><input type="radio" name="q8_6" value="c"> C) Hacer que camine para reactivar la circulación</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÓDULO 9: MECÁNICA BÁSICA -->
+  <div class="card" id="mod9">
+    <h2>🔧 Módulo 9: Mecánica Básica del Vehículo</h2>
+
+    <h3>Sistemas Principales del Vehículo</h3>
+    <ul class="content-list">
+      <li><strong>Sistema de frenos:</strong> Permite detener o reducir la velocidad del vehículo</li>
+      <li><strong>Sistema de dirección:</strong> Permite dirigir la trayectoria del vehículo</li>
+      <li><strong>Sistema de suspensión:</strong> Absorbe irregularidades del terreno</li>
+      <li><strong>Sistema de refrigeración:</strong> Mantiene la temperatura óptima del motor</li>
+      <li><strong>Sistema eléctrico:</strong> Alimenta luces, motor de arranque y accesorios</li>
+    </ul>
+
+    <h3>Niveles que Revisar Periódicamente</h3>
+    <div class="info-box">
+      <p><strong>Revisiones básicas:</strong></p>
+      <ul>
+        <li>Nivel de aceite del motor</li>
+        <li>Nivel de líquido refrigerante</li>
+        <li>Nivel de líquido de frenos</li>
+        <li>Nivel de líquido limpiaparabrisas</li>
+        <li>Presión de los neumáticos (incluido el de repuesto)</li>
+      </ul>
+    </div>
+
+    <h3>Luces del Vehículo</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo de luz</th>
+          <th>Función</th>
+          <th>Cuándo usar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Luces de posición</td>
+          <td>Hacer visible el vehículo</td>
+          <td>Túneles, visibilidad reducida</td>
+        </tr>
+        <tr>
+          <td>Luces de cruce</td>
+          <td>Iluminar la vía</td>
+          <td>De noche en vías iluminadas</td>
+        </tr>
+        <tr>
+          <td>Luces de carretera</td>
+          <td>Iluminar a larga distancia</td>
+          <td>Carreteras sin iluminación</td>
+        </tr>
+        <tr>
+          <td>Luces antiniebla</td>
+          <td>Mejorar visibilidad</td>
+          <td>Niebla densa, lluvia intensa</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="highlight">
+      <strong>⚠️ Importante:</strong> Las luces de carretera deben cambiarse a cruce cuando se cruza con otro vehículo o se circula tras otro vehículo.
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 1:</strong> ¿Con qué frecuencia debe revisarse el nivel de aceite del motor?</p>
+      <div class="options">
+        <label><input type="radio" name="q9_1" value="a"> A) Cada año</label>
+        <label><input type="radio" name="q9_1" value="b"> B) Periódicamente, cada 1.000-2.000 km aproximadamente</label>
+        <label><input type="radio" name="q9_1" value="c"> C) Solo cuando se enciende el testigo</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 2:</strong> ¿Cuándo deben usarse las luces de carretera?</p>
+      <div class="options">
+        <label><input type="radio" name="q9_2" value="a"> A) Siempre de noche</label>
+        <label><input type="radio" name="q9_2" value="b"> B) En carreteras sin iluminación, cambiando a cruce al cruzarse con otro vehículo</label>
+        <label><input type="radio" name="q9_2" value="c"> C) En ciudad cuando hay poca luz</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 3:</strong> ¿Qué indica el testigo rojo de temperatura en el salpicadero?</p>
+      <div class="options">
+        <label><input type="radio" name="q9_3" value="a"> A) Falta de combustible</label>
+        <label><input type="radio" name="q9_3" value="b"> B) Sobrecalentamiento del motor</label>
+        <label><input type="radio" name="q9_3" value="c"> C) Batería descargada</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 4:</strong> ¿Es necesario revisar la presión del neumático de repuesto?</p>
+      <div class="options">
+        <label><input type="radio" name="q9_4" value="a"> A) No, solo los neumáticos en uso</label>
+        <label><input type="radio" name="q9_4" value="b"> B) Sí, debe revisarse periódicamente</label>
+        <label><input type="radio" name="q9_4" value="c"> C) Solo si se va a usar</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 5:</strong> ¿Qué indica el testigo de presión de aceite encendido?</p>
+      <div class="options">
+        <label><input type="radio" name="q9_5" value="a"> A) Nivel bajo de combustible</label>
+        <label><input type="radio" name="q9_5" value="b"> B) Presión insuficiente de aceite, se debe detener el motor</label>
+        <label><input type="radio" name="q9_5" value="c"> C) Necesidad de cambiar el aceite pronto</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 6:</strong> ¿Cuándo se deben usar las luces antiniebla traseras?</p>
+      <div class="options">
+        <label><input type="radio" name="q9_6" value="a"> A) Siempre que llueva</label>
+        <label><input type="radio" name="q9_6" value="b"> B) Solo con niebla densa, lluvia muy intensa o nevada</label>
+        <label><input type="radio" name="q9_6" value="c"> C) De noche en carretera</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p><strong>Pregunta 7:</strong> ¿Cada cuántos años debe pasar la ITV un turismo nuevo?</p>
+      <div class="options">
+        <label><input type="radio" name="q9_7" value="a"> A) Cada año desde la primera matriculación</label>
+        <label><input type="radio" name="q9_7" value="b"> B) A los 4 años y luego cada 2 años hasta los 10 años</label>
+        <label><input type="radio" name="q9_7" value="c"> C) Cada 5 años</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÓDULO 10: SIMULADOR -->
+  <div class="card" id="mod10">
+    <h2>🧪 Simulador de Examen</h2>
+    <p>Responde todas las preguntas de los módulos anteriores y pulsa el botón para calcular tu puntuación.</p>
+    
+    <div class="info-box">
+      <strong>📋 Instrucciones:</strong>
+      <ul>
+        <li>El examen consta de 57 preguntas en total</li>
+        <li>Debes acertar al menos 50 preguntas para aprobar (88%)</li>
+        <li>Revisa todas tus respuestas antes de enviar</li>
+        <li>Se mostrarán las respuestas correctas y explicaciones al finalizar</li>
+      </ul>
+    </div>
+
+    <button onclick="calcularResultado()">📝 Calcular Resultado del Examen</button>
+    
+    <div id="resultado" class="exam-result"></div>
+    
+    <div id="detalles" style="margin-top: 20px; display: none;">
+      <h3>Respuestas Correctas:</h3>
+      <div id="respuestas-correctas"></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p><strong>Curso Online de Formación Vial</strong> · Plataforma educativa</p>
+  <p style="font-size: 14px; color: #94a3b8;">Material de estudio para la obtención del permiso de conducir</p>
+</footer>
+
+<script>
+// Respuestas correctas
+
+//173
+
+const respuestasCorrectas = {
+  'q1_1': 'b',
+  'q1_2': 'b',
+  'q1_3': 'a',
+  'q1_4': 'b',
+  'q1_5': 'b',
+  'q1_6': 'b',
+  'q2_1': 'c',
+  'q2_2': 'b',
+  'q2_3': 'b',
+  'q2_4': 'b',
+  'q2_5': 'b',
+  'q2_6': 'b',
+  'q2_7': 'b',
+  'q3_1': 'b',
+  'q3_2': 'b',
+  'q3_3': 'b',
+  'q3_4': 'b',
+  'q3_5': 'b',
+  'q3_6': 'b',
+  'q3_7': 'a',
+  'q4_1': 'b',
+  'q4_2': 'b',
+  'q4_3': 'b',
+  'q4_4': 'a',
+  'q4_5': 'b',
+  'q4_6': 'a',
+  'q5_1': 'b',
+  'q5_2': 'b',
+  'q5_3': 'a',
+  'q5_4': 'b',
+  'q5_5': 'b',
+  'q5_6': 'b',
+  'q6_1': 'a',
+  'q6_2': 'b',
+  'q6_3': 'a',
+  'q6_4': 'b',
+  'q6_5': 'b',
+  'q6_6': 'c',
+  'q6_7': 'b',
+  'q6_8': 'b',
+  'q7_1': 'b',
+  'q7_2': 'b',
+  'q7_3': 'b',
+  'q7_4': 'b',
+  'q7_5': 'b',
+  'q8_1': 'b',
+  'q8_2': 'b',
+  'q8_3': 'a',
+  'q8_4': 'b',
+  'q8_5': 'b',
+  'q8_6': 'b',
+  'q9_1': 'b',
+  'q9_2': 'b',
+  'q9_3': 'b',
+  'q9_4': 'b',
+  'q9_5': 'b',
+  'q9_6': 'b',
+  'q9_7': 'b'
+};
+
+const explicaciones = {
+  'q1_1': 'Conductor es la persona que maneja el mecanismo de dirección o va al mando de un vehículo.',
+  'q1_2': 'Sí, las personas con movilidad reducida se consideran peatones.',
+  'q1_3': 'El arcén es una franja longitudinal junto a la calzada, no destinada a la circulación normal de vehículos.',
+  'q1_4': 'Los peatones deben circular por el arcén si existe, o por la calzada cerca del borde, en ausencia de acera.',
+  'q1_5': 'El paso de peatones es una zona de la calzada debidamente señalizada para el cruce de peatones.',
+  'q1_6': 'Los vehículos de tracción animal, bicicletas y ciclomotores pueden circular por el arcén si no existe vía reservada.',
+  'q2_1': 'La señal octogonal roja con "STOP" indica detención obligatoria.',
+  'q2_2': 'Las señales triangulares con borde rojo son señales de peligro.',
+  'q2_3': 'Los agentes de tráfico tienen prioridad sobre cualquier otra señalización.',
+  'q2_4': 'Las señales de prohibición son circulares con borde rojo.',
+  'q2_5': 'Las señales verticales prevalecen sobre las marcas viales en caso de contradicción.',
+  'q2_6': 'Las señales circulares azules son señales de obligación.',
+  'q2_7': 'Una línea continua prohíbe adelantar y cruzarla.',
+  'q3_1': 'En intersecciones sin señalizar, tienen prioridad los vehículos que vienen por la derecha.',
+  'q3_2': 'Está prohibido adelantar en pasos de peatones.',
+  'q3_3': 'En las glorietas, tienen prioridad los vehículos que circulan dentro de la rotonda.',
+  'q3_4': 'Está prohibido adelantar cuando el vehículo precedente ya está adelantando.',
+  'q3_5': 'Se debe adelantar normalmente por la izquierda.',
+  'q3_6': 'Los vehículos de emergencia con señales luminosas y acústicas tienen prioridad absoluta.',
+  'q3_7': 'En estrechamientos, tiene prioridad el vehículo que circula cuesta arriba.',
+  'q4_1': 'El límite en autopista para turismos es 120 km/h.',
+  'q4_2': 'En vías urbanas con un carril por sentido el límite es 30 km/h.',
+  'q4_3': 'En carreteras convencionales el límite para turismos es 90 km/h.',
+  'q4_4': 'En plataforma única (un solo carril) el límite es 20 km/h.',
+  'q4_5': 'La velocidad debe adaptarse siempre a las condiciones meteorológicas, de visibilidad y adherencia.',
+  'q4_6': 'Los ciclomotores tienen una limitación de velocidad de 45 km/h.',
+  'q5_1': 'La tasa máxima en aire espirado para conductores generales es 0,25 mg/l.',
+  'q5_2': 'Se considera conductor novel durante los 2 primeros años.',
+  'q5_3': 'Para conductores profesionales y noveles la tasa máxima en sangre es 0,3 g/l.',
+  'q5_4': 'Está totalmente prohibido conducir bajo los efectos de cualquier tipo de droga.',
+  'q5_5': 'El alcohol aumenta significativamente el tiempo de reacción del conductor.',
+  'q5_6': 'La prueba de alcoholemia es obligatoria y negarse a realizarla es sancionable.',
+  'q6_1': 'El cinturón de seguridad es obligatorio para todos los ocupantes del vehículo.',
+  'q6_2': 'La profundidad mínima del dibujo de los neumáticos es 1,6 mm.',
+  'q6_3': 'Es obligatorio llevar chaleco reflectante y usarlo al salir del vehículo en vías interurbanas.',
+  'q6_4': 'Los turismos deben llevar dos triángulos de preseñalización homologados.',
+  'q6_5': 'Se recomienda mantener al menos 2 segundos de separación con el vehículo precedente.',
+  'q6_6': 'Los niños deben usar sistemas de retención infantil hasta los 12 años o hasta medir 150 cm.',
+  'q6_7': 'No es obligatorio llevar rueda de repuesto, pero sí recomendable o llevar kit antipinchazos.',
+  'q6_8': 'Los triángulos deben colocarse al menos a 50 metros del vehículo.',
+  'q7_1': 'Se considera estacionamiento cuando el vehículo para más de 2 minutos o el conductor lo abandona.',
+  'q7_2': 'Está prohibido estacionar en doble fila.',
+  'q7_3': 'Está prohibido estacionar delante de un vado señalizado.',
+  'q7_4': 'En vías de sentido único se puede estacionar en ambos lados de la calzada.',
+  'q7_5': 'No se puede parar en autopistas salvo emergencia o en zonas habilitadas.',
+  'q8_1': 'El protocolo PAS significa: Proteger, Avisar y Socorrer.',
+  'q8_2': 'El número de emergencias en España es el 112.',
+  'q8_3': 'No se debe mover a un herido grave salvo que haya peligro inminente (incendio, explosión).',
+  'q8_4': 'Ante una hemorragia externa se debe comprimir la herida con un paño limpio.',
+  'q8_5': 'No se debe retirar el casco a un motorista salvo que sea imprescindible para RCP o por peligro vital.',
+  'q8_6': 'Ante un shock, se debe tumbar a la persona con las piernas elevadas y mantenerla caliente.',
+  'q9_1': 'El nivel de aceite debe revisarse periódicamente, aproximadamente cada 1.000-2.000 km.',
+  'q9_2': 'Las luces de carretera se usan en carreteras sin iluminación, cambiando a cruce al cruzarse con otro vehículo.',
+  'q9_3': 'El testigo rojo de temperatura indica sobrecalentamiento del motor.',
+  'q9_4': 'El neumático de repuesto también debe revisarse periódicamente.',
+  'q9_5': 'El testigo de presión de aceite indica presión insuficiente, se debe detener el motor inmediatamente.',
+  'q9_6': 'Las luces antiniebla traseras solo deben usarse con niebla densa, lluvia muy intensa o nevada.',
+  'q9_7': 'Los turismos nuevos pasan la ITV a los 4 años y luego cada 2 años hasta los 10 años.'
+};
+
+function calcularResultado() {
+  let aciertos = 0;
+  let totalPreguntas = Object.keys(respuestasCorrectas).length;
+  let detallesHTML = '<div class="content-list">';
+  
+  for (let pregunta in respuestasCorrectas) {
+    const respuestaUsuario = document.querySelector(`input[name="${pregunta}"]:checked`);
+    
+    if (respuestaUsuario && respuestaUsuario.value === respuestasCorrectas[pregunta]) {
+      aciertos++;
+      detallesHTML += `<p style="color: #065f46; margin: 10px 0;">✅ <strong>Pregunta ${pregunta}:</strong> Correcta</p>`;
+    } else {
+      const respuesta = respuestaUsuario ? respuestaUsuario.value : 'no respondida';
+      detallesHTML += `<p style="color: #991b1b; margin: 10px 0;">❌ <strong>Pregunta ${pregunta}:</strong> Incorrecta<br>
+        <span style="font-size: 14px; margin-left: 24px;">${explicaciones[pregunta]}</span></p>`;
+    }
+  }
+  
+  detallesHTML += '</div>';
+  
+  const porcentaje = (aciertos / totalPreguntas * 100).toFixed(1);
+  const aprobado = aciertos >= 50; // Necesita 50 de 57 (88%)
+  
+  const resultado = document.getElementById('resultado');
+  resultado.style.display = 'block';
+  resultado.className = 'exam-result ' + (aprobado ? 'pass' : 'fail');
+  
+  if (aprobado) {
+    resultado.innerHTML = `
+      <div style="text-align: center;">
+        <div style="font-size: 48px; margin-bottom: 10px;">🎉</div>
+        <div>¡ENHORABUENA! HAS APROBADO</div>
+        <div style="font-size: 24px; margin-top: 10px;">
+          ${aciertos} de ${totalPreguntas} correctas (${porcentaje}%)
+        </div>
+      </div>
+    `;
+  } else {
+    resultado.innerHTML = `
+      <div style="text-align: center;">
+        <div style="font-size: 48px; margin-bottom: 10px;">📚</div>
+        <div>NECESITAS SEGUIR ESTUDIANDO</div>
+        <div style="font-size: 24px; margin-top: 10px;">
+          ${aciertos} de ${totalPreguntas} correctas (${porcentaje}%)
+        </div>
+        <div style="font-size: 16px; margin-top: 10px;">
+          Necesitas al menos 50 respuestas correctas para aprobar
+        </div>
+      </div>
+    `;
+  }
+  
+  // Mostrar detalles
+  document.getElementById('detalles').style.display = 'block';
+  document.getElementById('respuestas-correctas').innerHTML = detallesHTML;
+  
+  // Scroll al resultado
+  resultado.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// Navegación suave
+document.querySelectorAll('nav a').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href');
+    const targetElement = document.querySelector(targetId);
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
